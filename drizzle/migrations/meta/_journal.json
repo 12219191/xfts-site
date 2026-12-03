@@ -71,6 +71,13 @@
       "when": 1794246262300,
       "tag": "0009_estetica_entitlements_catalog",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796301044950,
+      "tag": "0010_cron_runs_index_and_retention",
+      "breakpoints": true
     }
   ]
 }

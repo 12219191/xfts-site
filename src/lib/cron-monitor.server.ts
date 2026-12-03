@@ -24,13 +24,13 @@ export const CRON_JOBS: CronJobDefinition[] = [
     key: "reliability",
     name: "Confiabilidade",
     description: "Reenvia avisos aos sistemas FLEXUS, limpa links expirados e checa alertas.",
-    everyMinutes: 5,
+    everyMinutes: 15,
   },
   {
     key: "email-queue",
     name: "Fila de e-mails",
     description: "Tenta novamente os e-mails que falharam no primeiro envio.",
-    everyMinutes: 5,
+    everyMinutes: 15,
   },
   {
     key: "dunning",
@@ -42,7 +42,7 @@ export const CRON_JOBS: CronJobDefinition[] = [
     key: "crm-retry",
     name: "Leads para o CRM",
     description: "Reenvia ao FLEXUS | CRM os leads que não foram aceitos na primeira tentativa.",
-    everyMinutes: 10,
+    everyMinutes: 30,
   },
 ];
 

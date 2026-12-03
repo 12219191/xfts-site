@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 /**
- * Processa a fila de e-mails (pg_cron, a cada 5 minutos): tenta novamente os
+ * Processa a fila de e-mails (pg_cron, a cada 15 minutos): tenta novamente os
  * envios que falharam, respeitando a espera crescente entre tentativas.
  */
 export const Route = createFileRoute("/api/public/email-queue-flush")({

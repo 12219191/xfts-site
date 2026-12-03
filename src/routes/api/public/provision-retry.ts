@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 /**
- * Sweep de confiabilidade (pg_cron, a cada 5 minutos):
+ * Sweep de confiabilidade (pg_cron, a cada 15 minutos):
  * reenvia avisos pendentes aos sistemas FLEXUS, limpa links expirados e
  * dispara o resumo diário de alertas para a equipe interna.
  */

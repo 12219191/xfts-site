@@ -516,6 +516,16 @@ export async function buildOperationalAlerts(): Promise<OperationalAlerts> {
 /** Resumo diário por e-mail para a equipe interna (no máximo 1 por dia). */
 export async function sendDailyOperationalDigest(): Promise<{ sent: boolean }> {
   const supabase = await db();
+  const today = new Date().toISOString().slice(0, 10);
+  const { data: setting } = await supabase
+    .from("app_settings")
+    .select("value")
+    .eq("key", "ops_digest")
+    .maybeSingle();
+  const value = ((setting?.value ?? {}) as { last_sent?: string; recipients?: string[] }) || {};
+  // Checa o envio do dia antes de montar os alertas: evita varrer várias tabelas a cada execução.
+  if (value.last_sent === today) return { sent: false };
+
   const alerts = await buildOperationalAlerts();
   const hasIssue =
     alerts.webhooksFalhos24h > 0 ||
@@ -526,15 +536,6 @@ export async function sendDailyOperationalDigest(): Promise<{ sent: boolean }> {
     alerts.rotinasAtrasadas.length > 0 ||
     alerts.rotinasComFalha.length > 0;
   if (!hasIssue) return { sent: false };
-
-  const today = new Date().toISOString().slice(0, 10);
-  const { data: setting } = await supabase
-    .from("app_settings")
-    .select("value")
-    .eq("key", "ops_digest")
-    .maybeSingle();
-  const value = ((setting?.value ?? {}) as { last_sent?: string; recipients?: string[] }) || {};
-  if (value.last_sent === today) return { sent: false };
 
   const recipients = value.recipients?.length ? value.recipients : ["xfts@xfts.com.br"];
 

@@ -207,8 +207,8 @@ export function ArticleEditorDialog({
               <div>
                 <p className="text-sm font-medium text-foreground">Agendamento</p>
                 <p className="text-xs text-muted-foreground">
-                  Opcional. O sistema publica e despublica automaticamente (verificação a cada 5
-                  minutos), no seu fuso horário.
+                  Opcional. O sistema publica e despublica automaticamente (verificação a cada
+                  hora), no seu fuso horário.
                 </p>
               </div>
 
