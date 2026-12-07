@@ -5,6 +5,8 @@ import {
   appKeyFromPriceId,
   getFlexusApp,
   planTierFromPriceId,
+  planoForApp,
+  planSlugFromPriceId,
   seatsFromPriceId,
   type FlexusAppKey,
 } from "@/lib/flexus-apps";
@@ -177,7 +179,8 @@ export const Route = createFileRoute("/api/public/entitlements")({
         return json(withSupport({
           ativo,
           status: sub.status,
-          plano: planTierFromPriceId(sub.price_id),
+          plano: planoForApp(app.key, sub.price_id),
+          plano_slug: planSlugFromPriceId(sub.price_id),
           papel: "owner",
           limite_usuarios: ativo
             ? (ent.limites["usuarios"] ?? seatsFromPriceId(sub.price_id))

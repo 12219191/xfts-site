@@ -80,7 +80,7 @@ Corpo real (`canceled`):
 
 Regras do corpo:
 - Ordem e nomes das chaves fixos; `event` ∈ `created | updated | canceled | payment_failed`.
-- `plano` é o nome exibido do tier (ex.: `Básico`, `Pro`, `Business`).
+- `plano` é o nome exibido do tier (ex.: `Básico`, `Pro`, `Business`), exceto para `estetica`, que recebe o slug (`basico`, `pro`, `enterprise`). Todas as respostas também levam `plano_slug` (slug canônico, sem acento).
 - `limites` inclui `usuarios` e os limites do plano; `null` = ilimitado (nunca 0).
 - `canceled`: `limite_usuarios: 0`, `recursos: {}`, `limites: {}`, `acesso_ate` normalmente `null` (bloquear agora).
 - `environment`: `sandbox` ou `live`. Produto deve ignorar/isolar `sandbox` em produção.

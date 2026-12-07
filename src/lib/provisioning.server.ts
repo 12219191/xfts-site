@@ -6,6 +6,8 @@ import {
   appKeyFromPriceId,
   getFlexusApp,
   planTierFromPriceId,
+  planoForApp,
+  planSlugFromPriceId,
   seatsFromPriceId,
 } from "@/lib/flexus-apps";
 import { appApiKey, signBody } from "@/lib/sso.server";
@@ -132,7 +134,8 @@ export async function provisionApp(
     event: input.event,
     user_id: input.userId,
     produto: appKey,
-    plano: planTierFromPriceId(input.priceId),
+    plano: planoForApp(appKey, input.priceId),
+    plano_slug: planSlugFromPriceId(input.priceId),
     limite_usuarios:
       input.event === "canceled" ? 0 : seatsFromPriceId(input.priceId),
     recursos: input.event === "canceled" ? {} : ent.features,

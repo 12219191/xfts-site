@@ -135,6 +135,21 @@ export function planTierFromPriceId(priceId: string | null | undefined): string 
   return "Básico";
 }
 
+/** Slug canônico do tier (basico | pro | enterprise | start | business), sem acento. */
+export function planSlugFromPriceId(priceId: string | null | undefined): string | null {
+  if (!priceId) return null;
+  return planTierFromPriceId(priceId)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+/** Estética compara o plano por slug; os demais sistemas seguem com o nome exibido. */
+export function planoForApp(appKey: string | null | undefined, priceId: string | null | undefined): string | null {
+  if (!priceId) return null;
+  return appKey === "estetica" ? planSlugFromPriceId(priceId) : planTierFromPriceId(priceId);
+}
+
 /** Status que ainda liberam o uso do sistema (inclui carência de 3 dias). */
 export const ACTIVE_STATUSES = ["active", "trialing", "past_due"];
 

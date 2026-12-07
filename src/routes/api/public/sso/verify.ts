@@ -5,6 +5,7 @@ import {
   ACTIVE_STATUSES,
   appKeyFromPriceId,
   getFlexusApp,
+  planSlugFromPriceId,
   seatsFromPriceId,
 } from "@/lib/flexus-apps";
 
@@ -226,7 +227,8 @@ export const Route = createFileRoute("/api/public/sso/verify")({
           user_id: payload.sub,
           email: payload.email,
           produto: app.key,
-          plano: payload.plan,
+          plano: app.key === "estetica" ? planSlugFromPriceId(sub?.price_id) ?? payload.plan : payload.plan,
+          plano_slug: planSlugFromPriceId(sub?.price_id),
           papel: payload.role ?? "owner",
           limite_usuarios: active
             ? (ent.limites["usuarios"] ?? payload.seats ?? seatsFromPriceId(sub?.price_id))
